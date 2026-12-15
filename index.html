@@ -6,10 +6,12 @@
 <title>Geppos Italiano · Fortaleza</title>
 <meta name="description" content="Geppos Italiano, o primeiro restaurante italiano contemporâneo de Fortaleza. Massas artesanais, carta de vinhos, drinks autorais e música ao vivo no Meireles.">
 <script>
-  // ao atualizar a página, sempre volta para o topo
+  // ao atualizar a página, sempre volta para o topo (links como index.html#casa continuam funcionando)
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  window.addEventListener('load', () => window.scrollTo(0, 0));
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.addEventListener('load', () => window.scrollTo(0, 0));
+  }
 
   // esconde os elementos animados antes do primeiro paint; se a Motion não carregar, mostra tudo
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -231,7 +233,8 @@
   .plates__info > div.past, .plates__desc > p.past { transform: translateY(calc(-50% - 30px)); }
   .plates__count { display: block; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brand-light); margin-bottom: 14px; }
   .plates__info h3 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 3.8vw, 60px); line-height: .98; letter-spacing: -.02em; }
-  .plates__desc { justify-self: end; width: min(100%, 300px); }
+  .plates__side { justify-self: end; width: min(100%, 300px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .plates__desc { width: 100%; height: 160px; }
   .plates__desc > p { margin: 0; color: var(--stone); font-size: 15px; }
   .plates__plate { position: relative; width: clamp(280px, 36vw, 540px); aspect-ratio: 1; }
   .plates__plate::before {
@@ -342,6 +345,8 @@
   .footer p, .footer a { color: var(--stone); font-size: 14px; margin: 0 0 6px; display: block; }
   .footer a:hover { color: var(--cream); }
   .footer__tagline { margin-top: 20px !important; max-width: 32ch; }
+  .devmais{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:0 auto;padding:0 var(--gutter) 28px;max-width:1520px;font-size:12px;color:var(--muted);text-align:center}
+  .devmais img{height:20px;width:auto;display:block}.devmais a{text-decoration:underline;text-underline-offset:2px}.devmais a:hover{color:var(--cream)}
   .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px var(--gutter); max-width: 1520px; margin: 0 auto; border-top: 1px solid var(--line-dark); font-size: 12px; color: var(--muted); }
 
   .wa-float {
@@ -373,8 +378,10 @@
   @media (max-width: 820px) {
     .plates__stage { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: center; justify-items: center; gap: 22px; text-align: center; padding: 76px var(--gutter) 64px; }
     .plates__info { height: 100px; width: 100%; }
-    .plates__plate { width: min(72vw, 40svh); order: 0; }
-    .plates__desc { height: 90px; justify-self: center; width: min(100%, 360px); }
+    .plates__plate { width: min(68vw, 34svh); order: 0; }
+    .plates__side { justify-self: center; width: min(100%, 360px); align-items: center; gap: 4px; }
+    .plates__desc { height: 76px; }
+    .plates__side .btn { padding: 13px 20px; }
     .plates__desc > p { font-size: 14px; }
     .plates__plate::before { inset: -10px; }
     .section-head, .about, .chef, .events { grid-template-columns: 1fr; }
@@ -413,7 +420,7 @@
   </a>
   <ul class="nav__links">
     <li><a href="#casa">A casa</a></li>
-    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="cardapio.html">Cardápio</a></li>
     <li><a href="#experiencias">Experiências</a></li>
     <li><a href="#eventos">Eventos</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -426,7 +433,7 @@
 
 <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
   <a class="big" href="#casa">A casa</a>
-  <a class="big" href="#cardapio">Cardápio</a>
+  <a class="big" href="cardapio.html">Cardápio</a>
   <a class="big" href="#experiencias">Experiências</a>
   <a class="big" href="#eventos">Eventos</a>
   <a class="big" href="#contato">Contato</a>
@@ -448,7 +455,7 @@
         <p>O primeiro restaurante italiano contemporâneo de Fortaleza. Massas feitas à mão, insumos frescos e molhos da casa, todos os dias.</p>
         <div class="hero__ctas">
           <a class="btn btn--solid" href="https://wa.me/5585991149217?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Geppos." target="_blank" rel="noopener">Reservar mesa</a>
-          <a class="btn" href="#cardapio">Ver cardápio</a>
+          <a class="btn" href="cardapio.html">Ver cardápio</a>
         </div>
       </div>
     </div>
@@ -525,15 +532,18 @@
         </div>
         <div class="plates__plate">
           <img src="img/bolinho-ossobuco.jpg" alt="Bolinhos de ossobuco com maionese" loading="lazy">
-          <img src="img/risoto.jpg" alt="Risoto de carne com cogumelos" loading="lazy">
-          <img src="img/gnocchi-peixe.jpg" alt="Peixe grelhado com gnocchi" loading="lazy">
+          <img src="img/risoto.jpg" alt="Risoto de carne com cogumelos" loading="lazy" style="object-position: 50% 76%">
+          <img src="img/gnocchi-peixe.jpg" alt="Peixe grelhado com gnocchi" loading="lazy" style="object-position: 50% 30%">
           <img src="img/file-pure.jpg" alt="Filé fatiado com purê de abóbora e chimichurri" loading="lazy">
         </div>
-        <div class="plates__desc">
-          <p>Crocante por fora, ossobuco desfiado por dentro, com maionese da casa.</p>
-          <p>Arbóreo cremoso, cubos de carne e cogumelos, finalizado com brotos.</p>
-          <p>Gnocchi de batata salteado, peixe do dia e molho de ervas com laranja.</p>
-          <p>Corte grelhado ao ponto, purê aveludado e chimichurri fresco.</p>
+        <div class="plates__side">
+          <div class="plates__desc">
+            <p>Crocante por fora, ossobuco desfiado por dentro, com maionese da casa.</p>
+            <p>Arbóreo cremoso, cubos de carne e cogumelos, finalizado com brotos.</p>
+            <p>Gnocchi de batata salteado, peixe do dia e molho de ervas com laranja.</p>
+            <p>Corte grelhado ao ponto, purê aveludado e chimichurri fresco.</p>
+          </div>
+          <a class="btn btn--solid" href="cardapio.html">Ver cardápio completo</a>
         </div>
         <div class="plates__dots">
           <button type="button" aria-label="Bolinho de ossobuco"></button>
@@ -549,7 +559,7 @@
         <ul>
           <li>Saladas</li><li>Entradas</li><li>Massas artesanais</li><li>Gnocchis</li><li>Risotos</li><li>Pizzas</li><li>Sobremesas</li>
         </ul>
-        <a class="link-arrow" href="https://digitalmenu.com.br/geppos" target="_blank" rel="noopener">Cardápio completo <span>→</span></a>
+        <a class="link-arrow" href="cardapio.html">Cardápio completo <span>→</span></a>
       </div>
     </div>
   </section>
@@ -729,6 +739,7 @@
     <span>© 2026 Geppos Italiano. Todos os direitos reservados.</span>
     <span>Todos os dias · Almoço 12h–16h · Jantar 17h–0h</span>
   </div>
+  <p class="devmais"><a href="https://devmais.com" target="_blank" rel="noopener" aria-label="Dev+" style="display:inline-flex"><img src="img/devmais-logo.svg" alt="Dev+" height="20"></a><span>Desenvolvido por Dev+</span><a href="mailto:atendimento@devmais.com">atendimento@devmais.com</a></p>
 </footer>
 
 <a class="wa-float" id="waFloat" href="https://wa.me/5585991149217?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Geppos." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp">
