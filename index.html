@@ -19,30 +19,36 @@
     setTimeout(() => { if (!window.__motionReady) document.documentElement.classList.remove('motion'); }, 3000);
   }
 </script>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#032b1a">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #121212;
-    --ink-2: #1c1c1c;
-    --ink-3: #2a2a2a;
-    --cream: #fff4ee;
-    --cream-2: #f3e4da;
-    --stone: #d0d0d0;
-    --muted: #777777;
-    --muted-dark: #555555;
-    --brand: #1e3d1f;
-    --brand-light: #6fb35f;
-    --green: #1e3d1f;
-    --green-bright: #297f1c;
-    --line-dark: rgba(255, 244, 238, .16);
-    --line-light: rgba(18,18,18, .16);
+    /* paleta do Guia de Cor & Tipografia 2025 + cinzas do brandbook */
+    --ink: #032b1a;          /* verde profundo (complementar) */
+    --ink-2: #0a3624;
+    --ink-3: #12432e;
+    --cream: #fffdf4;        /* creme (principal) */
+    --cream-2: #f4efdf;
+    --stone: #dcd8c8;
+    --muted: #7b7b7a;        /* cinza Geppos */
+    --muted-dark: #555554;   /* grafite Geppos */
+    --brand: #1b3c1c;        /* verde Geppos (principal) */
+    --brand-light: #d6c6a3;  /* gengibre, para destaques sobre o verde escuro */
+    --green: #1b3c1c;
+    --accent: #d6c6a3;       /* gengibre (brandbook): botões de destaque */
+    --accent-dark: #c4b089;  /* gengibre mais escuro, para o hover */
+    --line-dark: rgba(255, 253, 244, .16);
+    --line-light: rgba(3, 43, 26, .16);
 
-    --serif: "Cormorant Garamond", Georgia, serif;
-    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --script: "Sacramento", cursive;
+    /* títulos: Roca; textos: Larsseit. Enquanto os arquivos originais não chegam,
+       Fraunces (serifa suave) e Figtree (sem serifa) fazem as vezes delas */
+    --serif: "Roca", "Fraunces", Georgia, serif;
+    --sans: "Larsseit", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --gutter: clamp(20px, 4vw, 56px);
     --ease: cubic-bezier(.25, .46, .45, .94);
@@ -101,7 +107,7 @@
     cursor: pointer; background: transparent;
   }
   .btn:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
-  .btn--solid { background: var(--brand); border-color: var(--green-bright); color: var(--cream); }
+  .btn--solid { background: var(--accent); border-color: var(--accent); color: var(--brand); }
   .btn--solid:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
   .light .btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
   .btn svg { width: 14px; height: 14px; }
@@ -122,7 +128,7 @@
     transition: background .5s var(--ease), padding .5s var(--ease), border-color .5s;
     border-bottom: 1px solid transparent;
   }
-  .nav.scrolled { background: rgba(18,18,18, .92); backdrop-filter: blur(10px); padding-block: 14px; border-color: var(--line-dark); }
+  .nav.scrolled { background: rgba(3,43,26, .92); backdrop-filter: blur(10px); padding-block: 14px; border-color: var(--line-dark); }
   .logo { display: inline-block; line-height: 0; }
   .logo img { display: block; height: 52px; width: auto; }
   .nav__links { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; }
@@ -150,7 +156,7 @@
   .hero__bg img { width: 100%; height: 115%; object-fit: cover; object-position: center 40%; }
   .hero__bg::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(18,18,18,.75) 0%, rgba(18,18,18,.55) 40%, rgba(18,18,18,.9) 80%, var(--ink) 100%);
+    background: linear-gradient(180deg, rgba(18,18,18,.75) 0%, rgba(18,18,18,.55) 40%, rgba(18,18,18,.9) 80%, #121212 100%);
   }
   .hero__inner { position: relative; padding: 140px var(--gutter) 56px; }
   .hero__meta { display: flex; justify-content: space-between; gap: 24px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--stone); margin-bottom: 28px; }
@@ -204,7 +210,7 @@
   .chef__img img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: center top; }
   .chef__body { padding: clamp(64px, 9vw, 140px) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
   .chef blockquote { margin: 28px 0 40px; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.1; letter-spacing: -.01em; }
-  .chef__sign { font-family: var(--script); font-size: 46px; line-height: 1; color: var(--brand-light); }
+  .chef__sign { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; color: var(--brand-light); }
   .chef__role { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); margin-top: 6px; }
   .chef__mission { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line-dark); color: var(--stone); max-width: 48ch; }
 
@@ -351,12 +357,12 @@
 
   .wa-float {
     position: fixed; right: 20px; bottom: 20px; z-index: 45;
-    width: 56px; height: 56px; border-radius: 50%; background: var(--green-bright); color: var(--cream);
+    width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--brand);
     display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35);
     transform: translateY(120px); transition: transform .5s var(--ease), background .3s;
   }
   .wa-float.show { transform: none; }
-  .wa-float:hover { background: var(--brand); }
+  .wa-float:hover { background: var(--accent-dark); }
   .wa-float svg { width: 26px; height: 26px; }
 
   /* scroll reveal (animado pela Motion) */
@@ -504,7 +510,7 @@
       <span class="eyebrow">Na cozinha</span>
       <blockquote>Massas feitas à mão e a busca constante por sabores novos.</blockquote>
       <div class="chef__sign">Louise Benevides</div>
-      <div class="chef__role">Chef do Geppos</div>
+      <div class="chef__role">Chef executiva</div>
       <p class="chef__mission">Nossa missão é entregar experiências gastronômicas com o atendimento mais qualificado da cidade.</p>
     </div>
   </section>
@@ -525,31 +531,31 @@
     <div class="plates" aria-label="Alguns dos nossos pratos">
       <div class="plates__stage">
         <div class="plates__info">
-          <div><span class="plates__count">Entrada · 01 / 04</span><h3>Bolinho de ossobuco</h3></div>
-          <div><span class="plates__count">Risoto · 02 / 04</span><h3>Risoto de carne e funghi</h3></div>
-          <div><span class="plates__count">Gnocchi · 03 / 04</span><h3>Peixe com gnocchi dourado</h3></div>
-          <div><span class="plates__count">Principal · 04 / 04</span><h3>Filé, purê e chimichurri</h3></div>
+          <div><span class="plates__count">Pizza · 01 / 04</span><h3>Pizza Caprese</h3></div>
+          <div><span class="plates__count">Risoto · 02 / 04</span><h3>Risoto de Mignon e Funghi</h3></div>
+          <div><span class="plates__count">Massa artesanal · 03 / 04</span><h3>Lasanha Deitada</h3></div>
+          <div><span class="plates__count">Da terra · 04 / 04</span><h3>Maminha Cacio &amp; Pepe</h3></div>
         </div>
         <div class="plates__plate">
-          <img src="img/bolinho-ossobuco.jpg" alt="Bolinhos de ossobuco com maionese" loading="lazy">
-          <img src="img/risoto.jpg" alt="Risoto de carne com cogumelos" loading="lazy" style="object-position: 50% 76%">
-          <img src="img/gnocchi-peixe.jpg" alt="Peixe grelhado com gnocchi" loading="lazy" style="object-position: 50% 30%">
-          <img src="img/file-pure.jpg" alt="Filé fatiado com purê de abóbora e chimichurri" loading="lazy">
+          <img src="img/pizza-caprese.jpg" alt="Pizza Caprese com tomate, mozzarella de búfala, tapenade e manjericão" loading="lazy">
+          <img src="img/prato-risoto-funghi.jpg" alt="Risoto de filé mignon com cogumelos funghi" loading="lazy" style="object-position: 60% 50%">
+          <img src="img/cardapio-lasanha.jpg" alt="Lasanha deitada de carne braseada com molho rôti e fonduta" loading="lazy" style="object-position: 50% 55%">
+          <img src="img/prato-maminha-cacio-pepe.jpg" alt="Maminha grelhada com fettuccine ao molho cacio e pepe" loading="lazy" style="object-position: 62% 50%">
         </div>
         <div class="plates__side">
           <div class="plates__desc">
-            <p>Crocante por fora, ossobuco desfiado por dentro, com maionese da casa.</p>
-            <p>Arbóreo cremoso, cubos de carne e cogumelos, finalizado com brotos.</p>
-            <p>Gnocchi de batata salteado, peixe do dia e molho de ervas com laranja.</p>
-            <p>Corte grelhado ao ponto, purê aveludado e chimichurri fresco.</p>
+            <p>Mozzarella, mozzarella de búfala, tomate, tapenade de azeitona preta e manjericão.</p>
+            <p>Risoto de filé mignon com cogumelos funghi, finalizado com azeite de trufas negras.</p>
+            <p>Lasanha de carne braseada servida com molho rôti, fonduta e azeite de ervas.</p>
+            <p>Maminha grelhada com fettuccine artesanal ao molho cacio e pepe e mini cebolas.</p>
           </div>
           <a class="btn btn--solid" href="cardapio.html">Ver cardápio completo</a>
         </div>
         <div class="plates__dots">
-          <button type="button" aria-label="Bolinho de ossobuco"></button>
-          <button type="button" aria-label="Risoto de carne e funghi"></button>
-          <button type="button" aria-label="Peixe com gnocchi dourado"></button>
-          <button type="button" aria-label="Filé, purê e chimichurri"></button>
+          <button type="button" aria-label="Pizza Caprese"></button>
+          <button type="button" aria-label="Risoto de Mignon e Funghi"></button>
+          <button type="button" aria-label="Lasanha Deitada"></button>
+          <button type="button" aria-label="Maminha Cacio e Pepe"></button>
         </div>
       </div>
     </div>
