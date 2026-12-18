@@ -15,7 +15,7 @@
 
   // esconde os elementos animados antes do primeiro paint; se a Motion não carregar, mostra tudo
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('motion');
+    document.documentElement.classList.add('motion', 'aos');
     setTimeout(() => { if (!window.__motionReady) document.documentElement.classList.remove('motion'); }, 3000);
   }
 </script>
@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#032b1a">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm">
+<link rel="stylesheet" href="assets/aos.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -487,18 +488,18 @@
     <div class="wrap about">
       <div class="about__text r">
         <span class="eyebrow">Nossa história</span>
-        <h2 class="h2">Itália clássica, <em>sotaque</em> de Fortaleza</h2>
+        <h2 class="h2" data-split>Itália clássica, <em>sotaque</em> de Fortaleza</h2>
         <p class="lead">Há mais de 35 anos o Geppos junta a cozinha italiana tradicional com a gastronomia contemporânea da cidade.</p>
         <p class="muted">Aqui a massa é feita na casa, os insumos chegam frescos e cada molho tem receita própria. O cardápio nasceu de pesquisas na Itália e em São Paulo e foi ganhando a cara de Fortaleza a cada temporada.</p>
-        <div class="stats">
-          <div><strong><span data-count="35">35</span>+</strong><span>anos de casa</span></div>
-          <div><strong>7/7</strong><span>dias por semana</span></div>
-          <div><strong><span data-count="100">100</span>%</strong><span>massa artesanal</span></div>
+        <div class="stats" data-aos-stagger="140">
+          <div data-aos="zoomin"><strong><span data-count="35">35</span>+</strong><span>anos de casa</span></div>
+          <div data-aos="zoomin"><strong>7/7</strong><span>dias por semana</span></div>
+          <div data-aos="zoomin"><strong><span data-count="100">100</span>%</strong><span>massa artesanal</span></div>
         </div>
       </div>
       <div class="about__photos">
-        <figure class="r"><img src="img/placa.jpg" alt="Placa do Geppos Italiano em aço corten"><figcaption>Jardins Open Mall</figcaption></figure>
-        <figure class="r"><img src="img/mesa-janela.jpg" alt="Mesa para dois ao lado da janela"><figcaption>Salão interno</figcaption></figure>
+        <figure data-aos="zoomin"><img src="img/placa.jpg" alt="Placa do Geppos Italiano em aço corten"><figcaption>Jardins Open Mall</figcaption></figure>
+        <figure data-aos="fadeinup" data-aos-delay="180"><img src="img/mesa-janela.jpg" alt="Mesa para dois ao lado da janela"><figcaption>Salão interno</figcaption></figure>
       </div>
     </div>
   </section>
@@ -521,7 +522,7 @@
       <div class="section-head" style="margin-bottom: 0;">
         <div class="r">
           <span class="eyebrow">Da cozinha para a mesa</span>
-          <h2 class="h2">Alguns dos <em>nossos pratos</em></h2>
+          <h2 class="h2" data-split>Alguns dos <em>nossos pratos</em></h2>
         </div>
         <p class="lead r">Uma amostra do que sai da cozinha da chef Louise. Massas, risotos e gnocchis feitos na casa, com ingredientes frescos e molhos especiais.</p>
       </div>
@@ -532,38 +533,38 @@
       <div class="plates__stage">
         <div class="plates__info">
           <div><span class="plates__count">Pizza · 01 / 04</span><h3>Pizza Caprese</h3></div>
-          <div><span class="plates__count">Risoto · 02 / 04</span><h3>Risoto de Mignon e Funghi</h3></div>
-          <div><span class="plates__count">Massa artesanal · 03 / 04</span><h3>Lasanha Deitada</h3></div>
-          <div><span class="plates__count">Da terra · 04 / 04</span><h3>Maminha Cacio &amp; Pepe</h3></div>
+          <div><span class="plates__count">Entrada · 02 / 04</span><h3>Burrata</h3></div>
+          <div><span class="plates__count">Para dividir · 03 / 04</span><h3>Filé à Parmegiana</h3></div>
+          <div><span class="plates__count">Sobremesa · 04 / 04</span><h3>Torta Chocomello e Pistache</h3></div>
         </div>
         <div class="plates__plate">
-          <img src="img/pizza-caprese.jpg" alt="Pizza Caprese com tomate, mozzarella de búfala, tapenade e manjericão" loading="lazy">
-          <img src="img/prato-risoto-funghi.jpg" alt="Risoto de filé mignon com cogumelos funghi" loading="lazy" style="object-position: 60% 50%">
-          <img src="img/cardapio-lasanha.jpg" alt="Lasanha deitada de carne braseada com molho rôti e fonduta" loading="lazy" style="object-position: 50% 55%">
-          <img src="img/prato-maminha-cacio-pepe.jpg" alt="Maminha grelhada com fettuccine ao molho cacio e pepe" loading="lazy" style="object-position: 62% 50%">
+          <img src="img/pizza-caprese-zoom.jpg" alt="Pizza Caprese com tomate, mozzarella de búfala, tapenade e manjericão" loading="lazy">
+          <img src="img/prato-burrata-zoom.jpg" alt="Burrata com tomates tostados e pesto de pistache" loading="lazy">
+          <img src="img/prato-parmegiana-zoom.jpg" alt="Filé à parmegiana gratinado" loading="lazy">
+          <img src="img/prato-torta-zoom.jpg" alt="Torta de chocolate e pistache com calda de frutas vermelhas" loading="lazy">
         </div>
         <div class="plates__side">
           <div class="plates__desc">
             <p>Mozzarella, mozzarella de búfala, tomate, tapenade de azeitona preta e manjericão.</p>
-            <p>Risoto de filé mignon com cogumelos funghi, finalizado com azeite de trufas negras.</p>
-            <p>Lasanha de carne braseada servida com molho rôti, fonduta e azeite de ervas.</p>
-            <p>Maminha grelhada com fettuccine artesanal ao molho cacio e pepe e mini cebolas.</p>
+            <p>Burrata com tomates tostados, pesto de pistache e manjericão, acompanha torradas.</p>
+            <p>Filé à parmegiana com taglioline artesanal, tomates frescos e manjericão. Para dividir.</p>
+            <p>Torta mousse de chocolate, caramelo, pistache e sorvete de morango.</p>
           </div>
           <a class="btn btn--solid" href="cardapio.html">Ver cardápio completo</a>
         </div>
         <div class="plates__dots">
           <button type="button" aria-label="Pizza Caprese"></button>
-          <button type="button" aria-label="Risoto de Mignon e Funghi"></button>
-          <button type="button" aria-label="Lasanha Deitada"></button>
-          <button type="button" aria-label="Maminha Cacio e Pepe"></button>
+          <button type="button" aria-label="Burrata"></button>
+          <button type="button" aria-label="Filé à Parmegiana"></button>
+          <button type="button" aria-label="Torta Chocomello e Pistache"></button>
         </div>
       </div>
     </div>
 
     <div class="wrap" style="padding-top: 0;">
       <div class="menu-cats r" style="margin-top: 0;">
-        <ul>
-          <li>Saladas</li><li>Entradas</li><li>Massas artesanais</li><li>Gnocchis</li><li>Risotos</li><li>Pizzas</li><li>Sobremesas</li>
+        <ul data-aos-stagger="60">
+          <li data-aos="zoomin">Saladas</li><li data-aos="zoomin">Entradas</li><li data-aos="zoomin">Massas artesanais</li><li data-aos="zoomin">Gnocchis</li><li data-aos="zoomin">Risotos</li><li data-aos="zoomin">Pizzas</li><li data-aos="zoomin">Sobremesas</li>
         </ul>
         <a class="link-arrow" href="cardapio.html">Cardápio completo <span>→</span></a>
       </div>
@@ -576,37 +577,37 @@
       <div class="section-head">
         <div class="r">
           <span class="eyebrow">Mais que um jantar</span>
-          <h2 class="h2">A experiência <em>Geppos</em></h2>
+          <h2 class="h2" data-split>A experiência <em>Geppos</em></h2>
         </div>
         <p class="lead r">Do almoço executivo ao jantar com música ao vivo, tem um jeito de viver o Geppos para cada momento.</p>
       </div>
 
       <div class="exp">
-        <div class="exp__row r">
+        <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">01</span>
           <h3>Carta de vinhos</h3>
           <p>Rótulos nacionais e internacionais escolhidos para acompanhar cada prato.</p>
           <span class="exp__tag">Todos os dias</span>
         </div>
-        <div class="exp__row r">
+        <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">02</span>
           <h3>Drinks &amp; mocktails</h3>
           <p>Coquetéis autorais, com e sem álcool, criados pelo nosso especialista.</p>
           <span class="exp__tag">Autorais</span>
         </div>
-        <div class="exp__row r">
+        <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">03</span>
           <h3>Pizzas artesanais</h3>
           <p>Um cardápio completo de pizzas de massa leve, feitas na casa.</p>
           <span class="exp__tag">Cardápio completo</span>
         </div>
-        <div class="exp__row r">
+        <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">04</span>
           <h3>Menu executivo</h3>
           <p>Entrada, prato principal e sobremesa ou café, pensado para o almoço.</p>
           <span class="exp__tag">Seg a sáb</span>
         </div>
-        <div class="exp__row r">
+        <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">05</span>
           <h3>Música ao vivo</h3>
           <p>Pop rock nacional e internacional na área externa.</p>
@@ -622,17 +623,17 @@
       <div class="section-head">
         <div class="r">
           <span class="eyebrow">O ambiente</span>
-          <h2 class="h2">Um lugar <em>para ficar</em></h2>
+          <h2 class="h2" data-split>Um lugar <em>para ficar</em></h2>
         </div>
         <p class="lead r">Salão climatizado com luz baixa, janelas para o jardim e uma área externa arborizada no coração do Meireles.</p>
       </div>
-      <div class="gallery">
-        <figure class="r"><img src="img/salao-cortinas.jpg" alt="Salão principal com cortinas e mesa redonda" loading="lazy"><figcaption>Salão principal</figcaption></figure>
-        <figure class="r"><img src="img/salao-lousa.jpg" alt="Lousa com a sugestão da chef" loading="lazy"><figcaption>Sugestão da chef</figcaption></figure>
-        <figure class="r"><img src="img/fachada.jpg" alt="Fachada do Geppos Italiano com o letreiro e a área externa" loading="lazy"><figcaption>Fachada</figcaption></figure>
-        <figure class="r"><img src="img/area-externa.jpg" alt="Área externa com mesas" loading="lazy"><figcaption>Área externa</figcaption></figure>
+      <div class="gallery" data-aos-stagger="120">
+        <figure data-aos="zoomin" data-tilt><img src="img/salao-cortinas.jpg" alt="Salão principal com cortinas e mesa redonda" loading="lazy"><figcaption>Salão principal</figcaption></figure>
+        <figure data-aos="zoomin" data-tilt><img src="img/salao-lousa.jpg" alt="Lousa com a sugestão da chef" loading="lazy"><figcaption>Sugestão da chef</figcaption></figure>
+        <figure data-aos="zoomin" data-tilt><img src="img/fachada.jpg" alt="Fachada do Geppos Italiano com o letreiro e a área externa" loading="lazy"><figcaption>Fachada</figcaption></figure>
+        <figure data-aos="zoomin" data-tilt><img src="img/area-externa.jpg" alt="Área externa com mesas" loading="lazy"><figcaption>Área externa</figcaption></figure>
       </div>
-      <div class="live r">
+      <div class="live" data-aos="fadeinup">
         <span class="live__dot"></span>
         <div><strong>Música ao vivo de quinta a domingo</strong><span>Pop rock nacional e internacional na área externa, a partir do jantar.</span></div>
         <a class="btn" href="https://wa.me/5585991149217?text=Ol%C3%A1!%20Quero%20reservar%20uma%20mesa%20na%20%C3%A1rea%20externa." target="_blank" rel="noopener">Reservar área externa</a>
@@ -645,21 +646,21 @@
     <div class="wrap events">
       <div class="events__text r">
         <span class="eyebrow">Eventos privados</span>
-        <h2 class="h2">Sua data, <em>nossa mesa</em></h2>
+        <h2 class="h2" data-split>Sua data, <em>nossa mesa</em></h2>
         <p class="lead">Aniversários, confraternizações, jantares de empresa e datas especiais. Montamos o evento do seu jeito, do cardápio à carta de vinhos.</p>
         <div class="albums">
           <h4>Já aconteceu por aqui</h4>
-          <ul>
-            <li>Festival Italiano <span>Álbum</span></li>
-            <li>Dia das Mães <span>2024</span></li>
-            <li>Dia dos Pais <span>2023</span></li>
-            <li>Dia dos Namorados <span>Álbum</span></li>
-            <li>Ação Budweiser Zero <span>Álbum</span></li>
+          <ul data-aos-stagger="90">
+            <li data-aos="slideinleft">Festival Italiano <span>Álbum</span></li>
+            <li data-aos="slideinleft">Dia das Mães <span>2024</span></li>
+            <li data-aos="slideinleft">Dia dos Pais <span>2023</span></li>
+            <li data-aos="slideinleft">Dia dos Namorados <span>Álbum</span></li>
+            <li data-aos="slideinleft">Ação Budweiser Zero <span>Álbum</span></li>
           </ul>
         </div>
       </div>
 
-      <form class="form r" id="eventForm">
+      <form class="form" id="eventForm" data-aos="slideinright">
         <div>
           <h3>Peça um orçamento</h3>
           <p>Conte um pouco sobre o evento e a gente responde rapidinho.</p>
@@ -688,11 +689,11 @@
   <section>
     <div class="wrap" style="padding-block: clamp(64px, 8vw, 110px);">
       <div class="r" style="text-align:center; margin-bottom: 40px;"><span class="eyebrow">Reconhecimento</span></div>
-      <div class="awards r">
-        <div class="award"><strong>Tripadvisor</strong><span>Travellers’ Choice 2026</span></div>
-        <div class="award"><strong>Prazeres da Mesa</strong><span>Melhores do Ano</span></div>
-        <div class="award"><strong>Veja Comer &amp; Beber</strong><span>Premiado</span></div>
-        <div class="award"><strong>Great Place to Work</strong><span>Certificado</span></div>
+      <div class="awards" data-aos-stagger="130">
+        <div class="award" data-aos="flipup"><strong>Tripadvisor</strong><span>Travellers’ Choice 2026</span></div>
+        <div class="award" data-aos="flipup"><strong>Prazeres da Mesa</strong><span>Melhores do Ano</span></div>
+        <div class="award" data-aos="flipup"><strong>Veja Comer &amp; Beber</strong><span>Premiado</span></div>
+        <div class="award" data-aos="flipup"><strong>Great Place to Work</strong><span>Certificado</span></div>
       </div>
     </div>
   </section>
@@ -704,7 +705,7 @@
       <span class="eyebrow r">Reservas</span>
       <h2 class="reserve__title"><span class="r">Venha jantar.</span><span class="r"><em>Fique para a noite.</em></span></h2>
       <p class="lead r">Reserve pelo WhatsApp em poucos segundos. Para grupos grandes, fale com a gente pelo formulário de eventos.</p>
-      <div class="hours r">
+      <div class="hours" data-aos="fadeinup">
         <div><small>Almoço</small><strong>12h às 16h</strong></div>
         <div><small>Jantar</small><strong>17h à 0h</strong></div>
       </div>
@@ -850,6 +851,9 @@
   });
 </script>
 
+<script src="assets/aos.js"></script>
+<script type="module" src="assets/interacoes.js"></script>
+
 <!-- Motion (motion.dev) -->
 <script type="module">
   import { animate, scroll, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
@@ -873,6 +877,29 @@
       const i = Array.from(el.parentElement.children).filter(c => c.classList.contains('r')).indexOf(el);
       animate(el, { opacity: [0, 1], y: [36, 0] }, { duration: 1, delay: (i % 4) * .09, ease });
     }, { margin: '0px 0px -60px 0px' });
+
+    // fotos da casa em parallax (cada uma numa velocidade)
+    document.querySelectorAll('.about__photos img').forEach((img, i) => {
+      scroll(animate(img, { y: i ? ['-10%', '10%'] : ['6%', '-6%'], scale: [1.18, 1.18] }, { ease: 'linear' }),
+        { target: img.closest('figure'), offset: ['start end', 'end start'] });
+    });
+
+    // faixa de pratos acelera com a rolagem e inverte o sentido ao rolar para cima
+    const marquee = document.querySelector('.marquee__track')?.getAnimations()[0];
+    if (marquee) {
+      let rate = 1, target = 1;
+      scroll((_, info) => {
+        const v = info.y.velocity;
+        target = Math.sign(v || 1) * (1 + Math.min(Math.abs(v) / 700, 4));
+      });
+      const tick = () => {
+        target += (1 - target) * 0.04;
+        rate += (target - rate) * 0.12;
+        marquee.playbackRate = rate;
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
 
     // contadores
     inView('[data-count]', ({ target: el }) => {

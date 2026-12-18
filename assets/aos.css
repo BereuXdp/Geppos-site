@@ -1,0 +1,43 @@
+/* AnimateOnScroll: a mesma ideia da diretiva v-animateonscroll do PrimeVue.
+   O elemento ganha a classe de entrada ao aparecer na tela e a de saída ao sair;
+   ao voltar, a animação toca de novo. Uso: data-aos="fadeinup | zoomin | slideinleft |
+   slideinright | flipup | fadein", data-aos-delay="ms", data-aos-once e, no pai,
+   data-aos-stagger="ms" para escalonar os filhos. */
+.aos [data-aos] { opacity: 0; }
+/* as entradas laterais não podem alargar a página no celular
+   (clip, e não hidden, para não quebrar os elementos fixos com position: sticky) */
+.aos main { overflow-x: clip; }
+.aos [data-aos].aos-in {
+  animation: var(--aos-anim) var(--aos-dur, .9s) cubic-bezier(.25, .46, .45, .94) var(--aos-delay, 0s) both;
+}
+.aos [data-aos].aos-out { animation: aos-fadeout .45s ease both; }
+
+[data-aos="fadein"] { --aos-anim: aos-fadein; }
+[data-aos="fadeinup"] { --aos-anim: aos-fadeinup; }
+[data-aos="zoomin"] { --aos-anim: aos-zoomin; }
+[data-aos="slideinleft"] { --aos-anim: aos-slideinleft; }
+[data-aos="slideinright"] { --aos-anim: aos-slideinright; }
+[data-aos="flipup"] { --aos-anim: aos-flipup; --aos-dur: 1s; }
+
+@keyframes aos-fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aos-fadeinup { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes aos-zoomin { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes aos-slideinleft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes aos-slideinright { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+@keyframes aos-flipup { from { opacity: 0; transform: perspective(900px) rotateX(70deg) translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes aos-fadeout { from { opacity: 1; } to { opacity: 0; } }
+
+/* barra de progresso de leitura (preenchida pela Motion conforme a rolagem) */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: var(--accent, #d6c6a3); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+
+/* títulos que sobem palavra por palavra */
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.word__in { display: inline-block; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aos [data-aos] { opacity: 1; }
+  .scroll-progress { display: none; }
+}
