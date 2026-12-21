@@ -21,7 +21,7 @@
 </script>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#032b1a">
+<meta name="theme-color" content="#121212">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm">
 <link rel="stylesheet" href="assets/aos.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,22 +29,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* paleta do Guia de Cor & Tipografia 2025 + cinzas do brandbook */
-    --ink: #032b1a;          /* verde profundo (complementar) */
-    --ink-2: #0a3624;
-    --ink-3: #12432e;
-    --cream: #fffdf4;        /* creme (principal) */
-    --cream-2: #f4efdf;
-    --stone: #dcd8c8;
-    --muted: #7b7b7a;        /* cinza Geppos */
-    --muted-dark: #555554;   /* grafite Geppos */
-    --brand: #1b3c1c;        /* verde Geppos (principal) */
-    --brand-light: #d6c6a3;  /* gengibre, para destaques sobre o verde escuro */
-    --green: #1b3c1c;
-    --accent: #d6c6a3;       /* gengibre (brandbook): botões de destaque */
-    --accent-dark: #c4b089;  /* gengibre mais escuro, para o hover */
-    --line-dark: rgba(255, 253, 244, .16);
-    --line-light: rgba(3, 43, 26, .16);
+    --ink: #121212;
+    --ink-2: #1c1c1c;
+    --ink-3: #2a2a2a;
+    --cream: #fff4ee;
+    --cream-2: #f3e4da;
+    --stone: #d0d0d0;
+    --muted: #777777;
+    --muted-dark: #555555;
+    --brand: #1e3d1f;
+    --brand-light: #6fb35f;
+    --green: #1e3d1f;
+    --green-bright: #297f1c;
+    --accent: #297f1c;
+    --accent-dark: #1e3d1f;
+    --line-dark: rgba(255, 244, 238, .16);
+    --line-light: rgba(18,18,18, .16);
 
     /* títulos: Roca; textos: Larsseit. Enquanto os arquivos originais não chegam,
        Fraunces (serifa suave) e Figtree (sem serifa) fazem as vezes delas */
@@ -52,6 +52,12 @@
     --sans: "Larsseit", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --gutter: clamp(20px, 4vw, 56px);
+    /* grade única do site: coluna de conteúdo, recuo lateral e espaço entre seções */
+    /* sem limite de largura: o conteúdo vai até o recuo lateral (para voltar ao limite, use 1520px) */
+    --container: 9999px;
+    /* recuo que alinha um bloco de largura total com a coluna de conteúdo (o 100% é a largura do pai) */
+    --edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+    --section-y: clamp(88px, 12vw, 160px);
     --ease: cubic-bezier(.25, .46, .45, .94);
   }
 
@@ -108,7 +114,7 @@
     cursor: pointer; background: transparent;
   }
   .btn:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
-  .btn--solid { background: var(--accent); border-color: var(--accent); color: var(--brand); }
+  .btn--solid { background: var(--brand); border-color: var(--green-bright); color: var(--cream); }
   .btn--solid:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
   .light .btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
   .btn svg { width: 14px; height: 14px; }
@@ -125,11 +131,11 @@
   .nav {
     position: fixed; inset: 0 0 auto 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
-    padding: 22px var(--gutter);
+    padding: 22px var(--edge);
     transition: background .5s var(--ease), padding .5s var(--ease), border-color .5s;
     border-bottom: 1px solid transparent;
   }
-  .nav.scrolled { background: rgba(3,43,26, .92); backdrop-filter: blur(10px); padding-block: 14px; border-color: var(--line-dark); }
+  .nav.scrolled { background: rgba(18,18,18, .92); backdrop-filter: blur(10px); padding-block: 14px; border-color: var(--line-dark); }
   .logo { display: inline-block; line-height: 0; }
   .logo img { display: block; height: 52px; width: auto; }
   .nav__links { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; }
@@ -154,12 +160,12 @@
   /* ---------- hero ---------- */
   .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
   .hero__bg { position: absolute; inset: 0; }
-  .hero__bg img { width: 100%; height: 115%; object-fit: cover; object-position: center 40%; }
+  .hero__bg img { width: 100%; height: 115%; object-fit: cover; object-position: center 30%; }
   .hero__bg::after {
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(18,18,18,.75) 0%, rgba(18,18,18,.55) 40%, rgba(18,18,18,.9) 80%, #121212 100%);
   }
-  .hero__inner { position: relative; padding: 140px var(--gutter) 56px; }
+  .hero__inner { position: relative; padding: 140px var(--edge) 56px; }
   .hero__meta { display: flex; justify-content: space-between; gap: 24px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--stone); margin-bottom: 28px; }
   .hero h1 span { display: block; }
   .hero h1 .indent { padding-left: 12vw; }
@@ -181,8 +187,9 @@
   @keyframes marquee { to { transform: translateX(-50%); } }
 
   /* ---------- seções ---------- */
+  @media (min-width: 1081px) { :root { --gutter: 130px; } }
   section { position: relative; }
-  .wrap { padding: clamp(88px, 12vw, 160px) var(--gutter); max-width: 1520px; margin: 0 auto; }
+  .wrap { padding: var(--section-y) var(--gutter); max-width: var(--container); margin: 0 auto; }
   .light { background: var(--cream); color: var(--ink); }
   .light .muted { color: var(--muted-dark); }
   .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(48px, 7vw, 96px); }
@@ -193,8 +200,10 @@
   .about__text .h2 { margin: 22px 0 36px; }
   .about__text p { margin: 0 0 18px; }
   .about__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-  .about__photos figure { margin: 0; overflow: hidden; }
-  .about__photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .about__photos figure { margin: 0; }
+  /* a moldura corta a foto em parallax; a legenda fica fora dela e a foto não passa por cima do texto */
+  .about__frame { overflow: hidden; aspect-ratio: 3/4; }
+  .about__photos img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
   .about__photos figure:hover img { transform: scale(1.04); }
   .about__photos figure:nth-child(2) { margin-top: 96px; }
   .about__photos figcaption { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-dark); padding-top: 12px; }
@@ -208,41 +217,49 @@
   .chef { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--green); }
   .chef__img { overflow: hidden; }
   /* recorte só com os dois pratos de cima */
-  .chef__img img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: center top; }
-  .chef__body { padding: clamp(64px, 9vw, 140px) var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+  .chef__img img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: center 62%; }
+  .chef__body { padding: var(--section-y) max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) var(--section-y) clamp(32px, 6vw, 96px); display: flex; flex-direction: column; justify-content: center; }
   .chef blockquote { margin: 28px 0 40px; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.1; letter-spacing: -.01em; }
   .chef__sign { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; color: var(--brand-light); }
   .chef__role { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); margin-top: 6px; }
   .chef__mission { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line-dark); color: var(--stone); max-width: 48ch; }
 
   /* frase que acende palavra por palavra */
-  .manifesto { padding: clamp(110px, 18vh, 200px) var(--gutter); max-width: 1520px; margin: 0 auto; }
+  .manifesto { padding: var(--section-y) var(--gutter); max-width: var(--container); margin: 0 auto; }
   .manifesto__text {
-    margin: 28px 0 0; max-width: 20ch;
-    font-family: var(--serif); font-weight: 300; font-size: clamp(38px, 6.4vw, 104px); line-height: 1; letter-spacing: -.025em;
+    margin: 28px 0 0; max-width: 24ch;
+    font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 5.2vw, 84px); line-height: 1; letter-spacing: -.025em;
   }
   .manifesto__text em { font-style: italic; }
   .manifesto__text .w { opacity: .14; transition: opacity .25s linear; }
 
   /* cardápio: carrossel de pratos guiado pela rolagem */
-  .plates { position: relative; height: 380vh; }
+  /* puxada para cima: o palco ocupa a tela inteira e centraliza o prato, o que deixava um vão grande abaixo do título */
+  .plates { position: relative; height: 380vh; margin-top: calc(-1 * clamp(32px, 10vh, 140px)); }
   .plates__stage {
     position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(24px, 4vw, 72px);
-    padding: 80px var(--gutter) 40px;
+    padding: 80px var(--edge) 40px;
   }
-  .plates__info, .plates__desc { position: relative; height: 220px; }
-  .plates__info > div, .plates__desc > p { position: absolute; left: 0; right: 0; top: 50%; }
-  .plates__info > div, .plates__desc > p {
+  .plates__info { position: relative; height: 300px; }
+  .plates__info > div { position: absolute; left: 0; right: 0; top: 50%; }
+  .plates__info > div {
     opacity: 0; transform: translateY(calc(-50% + 30px)); transition: opacity .6s var(--ease), transform .8s var(--ease);
   }
-  .plates__info > div.on, .plates__desc > p.on { opacity: 1; transform: translateY(-50%); }
-  .plates__info > div.past, .plates__desc > p.past { transform: translateY(calc(-50% - 30px)); }
+  .plates__info > div.on { opacity: 1; transform: translateY(-50%); }
+  .plates__info > div.past { transform: translateY(calc(-50% - 30px)); }
   .plates__count { display: block; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brand-light); margin-bottom: 14px; }
   .plates__info h3 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 3.8vw, 60px); line-height: .98; letter-spacing: -.02em; }
-  .plates__side { justify-self: end; width: min(100%, 300px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .plates__desc { width: 100%; height: 160px; }
-  .plates__desc > p { margin: 0; color: var(--stone); font-size: 15px; }
+  /* descrição do prato no canto inferior esquerdo do palco */
+  .plates__specs { position: absolute; left: var(--edge); bottom: 72px; width: min(440px, 30vw); height: 140px; }
+  .plates__specs > p {
+    position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
+    color: var(--stone); font-size: clamp(17px, 1.25vw, 20px); line-height: 1.5;
+    opacity: 0; transform: translateY(30px); transition: opacity .6s var(--ease), transform .8s var(--ease);
+  }
+  .plates__specs > p.on { opacity: 1; transform: none; }
+  .plates__specs > p.past { transform: translateY(-30px); }
+  .plates__side { justify-self: end; display: flex; flex-direction: column; align-items: flex-start; }
   .plates__plate { position: relative; width: clamp(280px, 36vw, 540px); aspect-ratio: 1; }
   .plates__plate::before {
     content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 1px solid var(--line-dark);
@@ -345,25 +362,25 @@
 
   /* rodapé */
   footer { background: var(--ink); border-top: 1px solid var(--line-dark); }
-  .footer { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding: 80px var(--gutter) 48px; max-width: 1520px; margin: 0 auto; }
+  .footer { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding: 80px var(--gutter) 48px; max-width: var(--container); margin: 0 auto; }
   .footer .logo { display: inline-block; margin: 0; }
   .footer .logo img { height: 84px; }
   .footer h5 { margin: 0 0 16px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-light); }
   .footer p, .footer a { color: var(--stone); font-size: 14px; margin: 0 0 6px; display: block; }
   .footer a:hover { color: var(--cream); }
   .footer__tagline { margin-top: 20px !important; max-width: 32ch; }
-  .devmais{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:0 auto;padding:0 var(--gutter) 28px;max-width:1520px;font-size:12px;color:var(--muted);text-align:center}
+  .devmais{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:0 auto;padding:0 var(--gutter) 28px;max-width:var(--container);font-size:12px;color:var(--muted);text-align:center}
   .devmais img{height:20px;width:auto;display:block}.devmais a{text-decoration:underline;text-underline-offset:2px}.devmais a:hover{color:var(--cream)}
-  .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px var(--gutter); max-width: 1520px; margin: 0 auto; border-top: 1px solid var(--line-dark); font-size: 12px; color: var(--muted); }
+  .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px var(--gutter); max-width: var(--container); margin: 0 auto; border-top: 1px solid var(--line-dark); font-size: 12px; color: var(--muted); }
 
   .wa-float {
     position: fixed; right: 20px; bottom: 20px; z-index: 45;
-    width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--brand);
+    width: 56px; height: 56px; border-radius: 50%; background: var(--green-bright); color: var(--cream);
     display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.35);
     transform: translateY(120px); transition: transform .5s var(--ease), background .3s;
   }
   .wa-float.show { transform: none; }
-  .wa-float:hover { background: var(--accent-dark); }
+  .wa-float:hover { background: var(--brand); }
   .wa-float svg { width: 26px; height: 26px; }
 
   /* scroll reveal (animado pela Motion) */
@@ -384,14 +401,18 @@
   }
   @media (max-width: 820px) {
     .plates__stage { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: center; justify-items: center; gap: 22px; text-align: center; padding: 76px var(--gutter) 64px; }
-    .plates__info { height: 100px; width: 100%; }
-    .plates__plate { width: min(68vw, 34svh); order: 0; }
-    .plates__side { justify-self: center; width: min(100%, 360px); align-items: center; gap: 4px; }
-    .plates__desc { height: 76px; }
+    .plates__info { height: 120px; width: 100%; order: 0; }
+    .plates__info h3 { font-size: 30px; }
+    .plates__specs { position: relative; left: auto; bottom: auto; width: min(100%, 420px); height: 66px; order: 1; }
+    .plates__specs > p { top: 0; bottom: auto; font-size: 14px; }
+    .plates__plate { order: 2; }
+    .plates__side { order: 3; }
+    .plates__plate { width: min(68vw, 34svh); }
+    .plates__side { justify-self: center; align-items: center; }
     .plates__side .btn { padding: 13px 20px; }
-    .plates__desc > p { font-size: 14px; }
     .plates__plate::before { inset: -10px; }
     .section-head, .about, .chef, .events { grid-template-columns: 1fr; }
+    .chef__body { padding: var(--section-y) var(--gutter); }
     .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; }
     .gallery figure { aspect-ratio: 4/5; }
     .gallery figure:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 4/3; }
@@ -451,15 +472,15 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero__bg"><img src="img/salao-lousa.jpg" alt="Salão do Geppos com lousa e luminárias"></div>
+    <div class="hero__bg"><img src="img/fachada-noite.jpg" alt="Fachada do Geppos Italiano iluminada ao anoitecer"></div>
     <div class="hero__inner">
-      <div class="hero__meta"><span>Meireles · Fortaleza</span><span>Há mais de 35 anos</span></div>
+      <div class="hero__meta"><span>Aldeota · Fortaleza</span><span>Há mais de 35 anos</span></div>
       <h1 class="display">
         <span class="reveal-line"><span>Viva essa</span></span>
         <span class="reveal-line indent"><span><em>experiência</em></span></span>
       </h1>
       <div class="hero__foot">
-        <p>O primeiro restaurante italiano contemporâneo de Fortaleza. Massas feitas à mão, insumos frescos e molhos da casa, todos os dias.</p>
+        <p>No Geppos Italiano, cada detalhe faz a diferença, massa feita à mão, 100% artesanal. Uma experiência que encanta pelo aroma, pela textura e pelo sabor.</p>
         <div class="hero__ctas">
           <a class="btn btn--solid" href="https://wa.me/5585991149217?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Geppos." target="_blank" rel="noopener">Reservar mesa</a>
           <a class="btn" href="cardapio.html">Ver cardápio</a>
@@ -479,7 +500,7 @@
   <section class="light">
     <div class="manifesto">
       <span class="eyebrow">O que nos move</span>
-      <p class="manifesto__text" data-words>Massa feita à mão, insumos frescos e molhos da casa. Há mais de 35 anos, a Itália tem <em>sotaque de Fortaleza.</em></p>
+      <p class="manifesto__text" data-words>Massas feitas à mão, 100% artesanais, produzidas com farinha 00. Aqui no Geppos Italiano tudo é feito com muito <em>cuidado e amor</em> para sua melhor experiência.</p>
     </div>
   </section>
 
@@ -489,8 +510,8 @@
       <div class="about__text r">
         <span class="eyebrow">Nossa história</span>
         <h2 class="h2" data-split>Itália clássica, <em>sotaque</em> de Fortaleza</h2>
-        <p class="lead">Há mais de 35 anos o Geppos junta a cozinha italiana tradicional com a gastronomia contemporânea da cidade.</p>
-        <p class="muted">Aqui a massa é feita na casa, os insumos chegam frescos e cada molho tem receita própria. O cardápio nasceu de pesquisas na Itália e em São Paulo e foi ganhando a cara de Fortaleza a cada temporada.</p>
+        <p class="lead">Há mais de 35 anos, temos o prazer de receber você em nossa casa. Inspirados na gastronomia italiana, buscamos proporcionar uma experiência única e acolhedora, onde cada detalhe é pensado e elaborado artesanalmente, para refletir os autênticos sabores da região.</p>
+        <p class="muted">Com um ambiente alegre e aconchegante, somos o local ideal onde amigos e família se reúnem para desfrutar de sabores e aromas, celebrando a importância de compartilhar momentos e histórias à mesa, valorizando cada ingrediente e prato feito com amor e dedicação.</p>
         <div class="stats" data-aos-stagger="140">
           <div data-aos="zoomin"><strong><span data-count="35">35</span>+</strong><span>anos de casa</span></div>
           <div data-aos="zoomin"><strong>7/7</strong><span>dias por semana</span></div>
@@ -498,15 +519,15 @@
         </div>
       </div>
       <div class="about__photos">
-        <figure data-aos="zoomin"><img src="img/placa.jpg" alt="Placa do Geppos Italiano em aço corten"><figcaption>Jardins Open Mall</figcaption></figure>
-        <figure data-aos="fadeinup" data-aos-delay="180"><img src="img/mesa-janela.jpg" alt="Mesa para dois ao lado da janela"><figcaption>Salão interno</figcaption></figure>
+        <figure data-aos="zoomin"><div class="about__frame"><img src="img/placa.jpg" alt="Placa do Geppos Italiano em aço corten"></div><figcaption>Jardins Open Mall</figcaption></figure>
+        <figure data-aos="fadeinup" data-aos-delay="180"><div class="about__frame"><img src="img/mesa-janela.jpg" alt="Mesa para dois ao lado da janela"></div><figcaption>Salão interno</figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- CHEF -->
   <section class="chef">
-    <div class="chef__img"><img src="img/tres-pratos.jpg" alt="Três pratos da casa servidos ao mesmo tempo" loading="lazy"></div>
+    <div class="chef__img"><img src="img/massa-maos.jpg" alt="Mãos enfarinhadas segurando um ninho de massa fresca feita na casa" loading="lazy"></div>
     <div class="chef__body r">
       <span class="eyebrow">Na cozinha</span>
       <blockquote>Massas feitas à mão e a busca constante por sabores novos.</blockquote>
@@ -532,31 +553,31 @@
     <div class="plates" aria-label="Alguns dos nossos pratos">
       <div class="plates__stage">
         <div class="plates__info">
-          <div><span class="plates__count">Pizza · 01 / 04</span><h3>Pizza Caprese</h3></div>
-          <div><span class="plates__count">Entrada · 02 / 04</span><h3>Burrata</h3></div>
-          <div><span class="plates__count">Para dividir · 03 / 04</span><h3>Filé à Parmegiana</h3></div>
-          <div><span class="plates__count">Sobremesa · 04 / 04</span><h3>Torta Chocomello e Pistache</h3></div>
+          <div><span class="plates__count">Pizzas · 01 / 04</span><h3>Caprese</h3></div>
+          <div><span class="plates__count">Massas artesanais · 02 / 04</span><h3>Lasanha Deitada</h3></div>
+          <div><span class="plates__count">Sabores do mar · 03 / 04</span><h3>Peixe com Mousseline de Batata Baroa</h3></div>
+          <div><span class="plates__count">Entradas · 04 / 04</span><h3>Burrata</h3></div>
         </div>
         <div class="plates__plate">
           <img src="img/pizza-caprese-zoom.jpg" alt="Pizza Caprese com tomate, mozzarella de búfala, tapenade e manjericão" loading="lazy">
+          <img src="img/prato-lasanha-costela-zoom.jpg" alt="Lasanha deitada de carne braseada com molho rôti e fonduta" loading="lazy">
+          <img src="img/gnocchi-peixe.jpg" alt="Peixe grelhado com mousseline de batata baroa" loading="lazy" style="object-position: 50% 30%">
           <img src="img/prato-burrata-zoom.jpg" alt="Burrata com tomates tostados e pesto de pistache" loading="lazy">
-          <img src="img/prato-parmegiana-zoom.jpg" alt="Filé à parmegiana gratinado" loading="lazy">
-          <img src="img/prato-torta-zoom.jpg" alt="Torta de chocolate e pistache com calda de frutas vermelhas" loading="lazy">
         </div>
         <div class="plates__side">
-          <div class="plates__desc">
-            <p>Mozzarella, mozzarella de búfala, tomate, tapenade de azeitona preta e manjericão.</p>
-            <p>Burrata com tomates tostados, pesto de pistache e manjericão, acompanha torradas.</p>
-            <p>Filé à parmegiana com taglioline artesanal, tomates frescos e manjericão. Para dividir.</p>
-            <p>Torta mousse de chocolate, caramelo, pistache e sorvete de morango.</p>
-          </div>
           <a class="btn btn--solid" href="cardapio.html">Ver cardápio completo</a>
         </div>
+        <div class="plates__specs">
+          <p>Mozzarella, mozzarella de búfala, tomate, tapenade de azeitona preta e manjericão. 20 ou 35 cm.</p>
+          <p>Lasanha de carne braseada servida com molho rôti, fonduta e azeite de ervas. 290g</p>
+          <p>Peixe grelhado servido com mousseline de mandioquinha, banana caramelada, passas e molho agridoce. 180g</p>
+          <p>Burrata com tomates tostados, pesto de pistache e manjericão, acompanha torradas.</p>
+        </div>
         <div class="plates__dots">
-          <button type="button" aria-label="Pizza Caprese"></button>
+          <button type="button" aria-label="Caprese"></button>
+          <button type="button" aria-label="Lasanha Deitada"></button>
+          <button type="button" aria-label="Peixe com Mousseline de Batata Baroa"></button>
           <button type="button" aria-label="Burrata"></button>
-          <button type="button" aria-label="Filé à Parmegiana"></button>
-          <button type="button" aria-label="Torta Chocomello e Pistache"></button>
         </div>
       </div>
     </div>
@@ -604,14 +625,14 @@
         <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">04</span>
           <h3>Menu executivo</h3>
-          <p>Entrada, prato principal e sobremesa ou café, pensado para o almoço.</p>
-          <span class="exp__tag">Seg a sáb</span>
+          <p>Entrada + prato principal, pensado para o almoço.</p>
+          <span class="exp__tag">Todos os dias</span>
         </div>
         <div class="exp__row" data-aos="slideinleft">
           <span class="exp__num">05</span>
           <h3>Música ao vivo</h3>
-          <p>Pop rock nacional e internacional na área externa.</p>
-          <span class="exp__tag">Qui a dom</span>
+          <p>Pop rock nacional e internacional no Palco Geppos.</p>
+          <span class="exp__tag">Qui a sáb</span>
         </div>
       </div>
     </div>
@@ -803,7 +824,7 @@
 
   // carrossel de pratos: a seção fica presa na tela e a rolagem troca o prato
   const plates = document.querySelector('.plates');
-  const plateParts = ['.plates__info > div', '.plates__plate img', '.plates__desc > p', '.plates__dots button']
+  const plateParts = ['.plates__info > div', '.plates__plate img', '.plates__specs > p', '.plates__dots button']
     .map((sel) => [...plates.querySelectorAll(sel)]);
   const plateCount = plateParts[0].length;
   let plateIndex = -1;
