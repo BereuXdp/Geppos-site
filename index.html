@@ -296,10 +296,9 @@
   .exp__tag { justify-self: end; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--line-light); padding: 7px 12px; border-radius: 2px; white-space: nowrap; }
 
   /* ambiente */
-  .gallery { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: min(92vh, 860px); }
+  .gallery { display: grid; grid-template-columns: 2.1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: min(88vh, 760px); }
   .gallery figure { margin: 0; overflow: hidden; position: relative; }
   .gallery figure:first-child { grid-row: span 2; }
-  .gallery figure:nth-child(4) { grid-column: span 2; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
   .gallery figure:hover img { transform: scale(1.05); }
   .gallery figcaption { position: absolute; left: 16px; bottom: 14px; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); text-shadow: 0 1px 12px rgba(0,0,0,.5); }
@@ -415,8 +414,7 @@
     .chef__body { padding: var(--section-y) var(--gutter); }
     .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; height: auto; }
     .gallery figure { aspect-ratio: 4/5; }
-    .gallery figure:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 4/3; }
-    .gallery figure:nth-child(4) { grid-column: span 2; aspect-ratio: 16/10; }
+    .gallery figure:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 3/2; }
     .awards { grid-template-columns: 1fr 1fr; }
     .award:nth-child(3) { border-left: 0; }
     .award:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
@@ -509,7 +507,7 @@
     <div class="wrap about">
       <div class="about__text r">
         <span class="eyebrow">Nossa história</span>
-        <h2 class="h2" data-split>Itália clássica, <em>sotaque</em> de Fortaleza</h2>
+        <h2 class="h2" data-split>Itália clássica</h2>
         <p class="lead">Há mais de 35 anos, temos o prazer de receber você em nossa casa. Inspirados na gastronomia italiana, buscamos proporcionar uma experiência única e acolhedora, onde cada detalhe é pensado e elaborado artesanalmente, para refletir os autênticos sabores da região.</p>
         <p class="muted">Com um ambiente alegre e aconchegante, somos o local ideal onde amigos e família se reúnem para desfrutar de sabores e aromas, celebrando a importância de compartilhar momentos e histórias à mesa, valorizando cada ingrediente e prato feito com amor e dedicação.</p>
         <div class="stats" data-aos-stagger="140">
@@ -519,7 +517,7 @@
         </div>
       </div>
       <div class="about__photos">
-        <figure data-aos="zoomin"><div class="about__frame"><img src="img/placa.jpg" alt="Placa do Geppos Italiano em aço corten"></div><figcaption>Jardins Open Mall</figcaption></figure>
+        <figure data-aos="zoomin"><div class="about__frame"><img src="img/placa.jpg" alt="Placa do Geppos Italiano em aço corten"></div><figcaption>Geppos Italiano</figcaption></figure>
         <figure data-aos="fadeinup" data-aos-delay="180"><div class="about__frame"><img src="img/mesa-janela.jpg" alt="Mesa para dois ao lado da janela"></div><figcaption>Salão interno</figcaption></figure>
       </div>
     </div>
@@ -649,8 +647,7 @@
         <p class="lead r">Salão climatizado com luz baixa, janelas para o jardim e uma área externa arborizada no coração do Meireles.</p>
       </div>
       <div class="gallery" data-aos-stagger="120">
-        <figure data-aos="zoomin" data-tilt><img src="img/salao-cortinas.jpg" alt="Salão principal com cortinas e mesa redonda" loading="lazy"><figcaption>Salão principal</figcaption></figure>
-        <figure data-aos="zoomin" data-tilt><img src="img/salao-lousa.jpg" alt="Lousa com a sugestão da chef" loading="lazy"><figcaption>Sugestão da chef</figcaption></figure>
+        <figure data-aos="zoomin" data-tilt><img src="img/salao-interno.jpg" alt="Salão interno com mesas postas, cortinas altas e o mapa da Itália pintado na parede" loading="lazy"><figcaption>Salão interno</figcaption></figure>
         <figure data-aos="zoomin" data-tilt><img src="img/fachada.jpg" alt="Fachada do Geppos Italiano com o letreiro e a área externa" loading="lazy"><figcaption>Fachada</figcaption></figure>
         <figure data-aos="zoomin" data-tilt><img src="img/area-externa.jpg" alt="Área externa com mesas" loading="lazy"><figcaption>Área externa</figcaption></figure>
       </div>
